@@ -1,0 +1,7 @@
+import { supabaseAdmin } from "@/lib/supabase-admin";
+export const dynamic = "force-dynamic";
+export default async function Flights() {
+  let flights:any[]=[];
+  try { const {data}=await supabaseAdmin().from("flights").select("*").gte("departure_at",new Date().toISOString()).order("departure_at"); flights=data??[]; } catch {}
+  return <><section className="page-title"><h1>Flight board</h1><p>Upcoming British Airways Roblox departures and operational information.</p></section><main className="container"><div className="flight-wrap"><div className="flight-top"><strong>All upcoming flights</strong><span className="pill">{flights.length} SCHEDULED</span></div><div className="flight-row head"><span>Flight</span><span>Route</span><span>Departure</span><span>Status</span></div>{flights.length?flights.map(f=><div className="flight-row" key={f.id}><span className="flight-no">{f.flight_number}</span><span className="route">{f.departure_airport} → {f.arrival_airport}<br/><small className="muted">{f.pilot_name||"Crew TBA"}</small></span><span>{new Date(f.departure_at).toLocaleString("en-IE",{dateStyle:"medium",timeStyle:"short"})}</span><span><span className="pill">{f.status}</span></span></div>):<div className="empty">There are currently no upcoming flights. Check back later.</div>}</div><p className="muted" style={{fontSize:12,marginTop:12}}>Flight times are displayed in your browser's local timezone.</p></main></>;
+}

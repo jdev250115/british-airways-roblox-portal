@@ -1,0 +1,4 @@
+export default function Status() {
+ const url=process.env.NEXT_PUBLIC_STATUS_PAGE_URL;
+ return <><section className="page-title"><h1>System status</h1><p>Availability and incidents for our online services.</p></section><main className="container"><div className="card"><div className="kicker">Service monitoring</div><h2 style={{fontFamily:"Manrope",color:"var(--navy)"}}>British Airways systems</h2><p>Live monitoring is provided by Better Stack. The status panel below displays the services and incidents configured on your public status page.</p>{url?<><iframe className="status-frame" src={url} title="Better Stack public status page"/><a className="status-link" href={url} target="_blank" rel="noreferrer">Open Better Stack status page ↗</a></>:<div className="notice">Better Stack is not configured yet. Add NEXT_PUBLIC_STATUS_PAGE_URL to your Vercel environment variables using your Better Stack public status page URL.</div>}</div></main></>;
+}
